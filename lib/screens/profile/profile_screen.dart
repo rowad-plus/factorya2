@@ -14,6 +14,7 @@ import '../../widgets/post_card.dart';
 import '../../widgets/shell_widgets.dart';
 import '../auth/login_modal.dart';
 import '../opportunities/opportunities_screen.dart' show tri;
+import 'convert_to_factory_screen.dart';
 
 Widget _needLogin(BuildContext context) => Center(
       child: Padding(
@@ -58,7 +59,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _load() async {
-    if (!AuthService.i.isLoggedIn) {
+    if (!AuthService.i.isLoggedIn && widget.userId == null) {
       if (mounted) setState(() => _loading = false);
       return;
     }
@@ -207,7 +208,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListenableBuilder(
       listenable: Listenable.merge([L10n.i, AuthService.i]),
       builder: (context, _) {
-        if (!AuthService.i.isLoggedIn) return _needLogin(context);
+        if (!AuthService.i.isLoggedIn && widget.userId == null) return _needLogin(context);
         if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.gold));
         final u = _u;
         if (u == null) return emptyState(_failed ? t('profile_page.failed_load_profile', 'فشل تحميل الملف الشخصي') : '');
@@ -274,6 +275,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Text(t('profile_page.brief_summary', 'نبذة مختصرة'), style: GoogleFonts.tajawal(fontSize: 15, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 4),
                   Text(desc.isEmpty ? t('profile_page.no_description', 'لا يوجد نبذة مختصرة حالياً') : desc, style: GoogleFonts.tajawal(fontSize: 13.5, color: AppColors.muted, height: 1.7)),
+                  if (own && !isFactory && u['has_factory'] != true && !AuthService.i.hasFactory) ...[
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () async {
+                          await ConvertToFactoryScreen.open(context, u);
+                          if (mounted) _load();
+                        },
+                        icon: const Icon(Icons.factory_outlined, color: AppColors.dark, size: 20),
+                        label: Text(tri('حوّل حسابي لمصنع', 'Hesabımı fabrikaya dönüştür', 'Convert my account to a factory'), style: GoogleFonts.tajawal(fontWeight: FontWeight.w800, color: AppColors.dark)),
+                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.gold, padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                      ),
+                    ),
+                  ],
                 ]),
               ),
               if (widget.userId == null)
