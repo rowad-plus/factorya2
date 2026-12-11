@@ -1,7 +1,7 @@
 name: factorya
 description: فاكتوريا - دليل المصانع الصناعي
 publish_to: 'none'
-version: 1.0.9+11
+version: 1.0.10+12
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -32,6 +32,10 @@ dependencies:
   firebase_core: ^4.15.0
   firebase_messaging: ^16.7.0
   flutter_local_notifications: ^18.0.1
+  video_player: ^2.14.1
+  visibility_detector: ^0.4.0+2
+  video_compress: ^3.1.4
+  flutter_image_compress: ^2.5.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

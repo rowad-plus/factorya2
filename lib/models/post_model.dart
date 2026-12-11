@@ -18,6 +18,7 @@ class PostModel {
   final int shares;
   final bool isLiked;
   final List<String> imageUrls;
+  final List<String> videoUrls;
   final String authorId;
   final String authorImage;
   final bool authorIsFactory;
@@ -55,6 +56,7 @@ class PostModel {
     this.shares = 0,
     this.isLiked = false,
     this.imageUrls = const [],
+    this.videoUrls = const [],
     this.authorId = '',
     this.authorImage = '',
     this.authorIsFactory = false,
@@ -88,6 +90,7 @@ class PostModel {
       shares: shares,
       isLiked: isLiked ?? this.isLiked,
       imageUrls: imageUrls,
+      videoUrls: videoUrls,
       authorId: authorId,
       authorImage: authorImage,
       authorIsFactory: authorIsFactory,

@@ -26,6 +26,7 @@ import 'screens/dashboard/dashboard_screen.dart';
 import 'screens/profile/profile_screen.dart';
 import 'screens/subscription/subscription_screen.dart';
 import 'screens/timeline/create_post_screen.dart';
+import 'screens/timeline/post_detail_screen.dart';
 import 'screens/opportunities/create_opportunity_screen.dart';
 import 'data/app_data.dart';
 import 'services/api_client.dart';
@@ -144,6 +145,7 @@ final _router = GoRouter(
     GoRoute(path: '/jobs', builder: (_, __) => const JobsScreen()),
     GoRoute(path: '/cvs', builder: (_, __) => const CvsScreen()),
     GoRoute(path: '/create-post', builder: (_, __) => const CreatePostScreen()),
+    GoRoute(path: '/post/:id', builder: (_, s) => PostDetailScreen(id: s.pathParameters['id'] ?? '0')),
     GoRoute(path: '/create-opportunity', builder: (_, __) => const CreateOpportunityScreen()),
       ],
     ),
